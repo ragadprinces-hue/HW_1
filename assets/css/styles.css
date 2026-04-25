@@ -771,3 +771,130 @@ a:hover {
     height: 180px;
   }
 }
+
+/* Final QA hardening: accessibility, mobile navigation, and theme consistency */
+body.theme-dark {
+  color-scheme: dark;
+}
+
+.skip-link {
+  position: fixed;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 2000;
+  transform: translateY(-150%);
+  padding: 0.75rem 1rem;
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--primary-dark);
+  box-shadow: var(--shadow);
+  font-weight: 900;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.brand-mark span {
+  max-width: min(42vw, 440px);
+  white-space: normal;
+  line-height: 1.2;
+}
+
+.form-control::placeholder,
+textarea::placeholder {
+  color: color-mix(in srgb, var(--muted), transparent 20%);
+  opacity: 1;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 0.25rem rgba(14, 165, 233, 0.18);
+}
+
+.theme-dark .form-control,
+.theme-dark .form-select {
+  color-scheme: dark;
+}
+
+.theme-dark .btn-light {
+  background: #eff6ff;
+  border-color: #eff6ff;
+  color: #0f172a;
+}
+
+.theme-dark .card-elevated {
+  background: rgba(16, 26, 46, 0.94);
+}
+
+.social-link-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 0.85rem;
+}
+
+.social-link-row a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  font-weight: 800;
+}
+
+.theme-dark .social-link-row a {
+  color: #c8e7ff;
+}
+
+@media (max-width: 767.98px) {
+  .navbar-nav {
+    align-items: stretch !important;
+  }
+
+  .nav-actions {
+    flex-direction: column;
+    align-items: stretch !important;
+  }
+
+  .nav-actions .btn {
+    width: 100%;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .detail-title {
+    font-size: clamp(1.9rem, 12vw, 2.75rem);
+  }
+}
+
+@media (max-width: 575.98px) {
+  .brand-mark {
+    gap: 0.5rem;
+  }
+
+  .brand-mark img {
+    width: 36px;
+    height: 36px;
+  }
+
+  .brand-mark span {
+    max-width: 52vw;
+    font-size: 0.9rem;
+  }
+
+  .stat-card {
+    min-height: auto;
+    text-align: center;
+  }
+
+  .footer-brand {
+    align-items: flex-start !important;
+  }
+}

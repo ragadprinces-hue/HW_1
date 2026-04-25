@@ -11,6 +11,15 @@ const App = (() => {
   const translations = {
     ar: {
       brandName: 'دليل فعاليات الجامعة الافتراضية',
+      skipToMain: 'تخطي إلى المحتوى الرئيسي',
+      toggleNavigation: 'فتح وإغلاق القائمة',
+      previousSlide: 'الشريحة السابقة',
+      nextSlide: 'الشريحة التالية',
+      backToTop: 'العودة إلى الأعلى',
+      switchToEnglish: 'التبديل إلى الإنجليزية',
+      switchToArabic: 'التبديل إلى العربية',
+      switchToLight: 'التبديل إلى الوضع الفاتح',
+      switchToDark: 'التبديل إلى الوضع الداكن',
       navHome: 'الرئيسية',
       navEvents: 'الفعاليات',
       navDetails: 'تفاصيل فعالية',
@@ -139,6 +148,15 @@ const App = (() => {
     },
     en: {
       brandName: 'Virtual University Events Guide',
+      skipToMain: 'Skip to main content',
+      toggleNavigation: 'Toggle navigation menu',
+      previousSlide: 'Previous slide',
+      nextSlide: 'Next slide',
+      backToTop: 'Back to top',
+      switchToEnglish: 'Switch to English',
+      switchToArabic: 'Switch to Arabic',
+      switchToLight: 'Switch to light mode',
+      switchToDark: 'Switch to dark mode',
       navHome: 'Home',
       navEvents: 'Events',
       navDetails: 'Event Details',
@@ -410,10 +428,34 @@ const App = (() => {
     }
   ];
 
-  const getLang = () => localStorage.getItem('svuLang') || 'ar';
-  const setLang = (lang) => localStorage.setItem('svuLang', lang);
-  const getTheme = () => localStorage.getItem('svuTheme') || 'light';
-  const setTheme = (theme) => localStorage.setItem('svuTheme', theme);
+  function storageGet(key, fallback = '') {
+    try {
+      return localStorage.getItem(key) || fallback;
+    } catch (error) {
+      return fallback;
+    }
+  }
+
+  function storageSet(key, value) {
+    try {
+      localStorage.setItem(key, value);
+    } catch (error) {
+      // localStorage may be unavailable in privacy-restricted browsers.
+    }
+  }
+
+  function storageRemove(key) {
+    try {
+      localStorage.removeItem(key);
+    } catch (error) {
+      // localStorage may be unavailable in privacy-restricted browsers.
+    }
+  }
+
+  const getLang = () => storageGet('svuLang', 'ar');
+  const setLang = (lang) => storageSet('svuLang', lang);
+  const getTheme = () => storageGet('svuTheme', 'light');
+  const setTheme = (theme) => storageSet('svuTheme', theme);
   const byId = (id) => document.getElementById(id);
 
   const escapeHtml = (value) => String(value)
@@ -461,10 +503,14 @@ const App = (() => {
       node.setAttribute('placeholder', t(node.dataset.i18nPlaceholder));
     });
 
+    document.querySelectorAll('[data-i18n-aria-label]').forEach((node) => {
+      node.setAttribute('aria-label', t(node.dataset.i18nAriaLabel));
+    });
+
     const languageToggle = byId('languageToggle');
     if (languageToggle) {
       languageToggle.textContent = isArabic ? 'English' : 'العربية';
-      languageToggle.setAttribute('aria-label', isArabic ? 'Switch to English' : 'Switch to Arabic');
+      languageToggle.setAttribute('aria-label', isArabic ? t('switchToEnglish') : t('switchToArabic'));
     }
   }
 
@@ -474,7 +520,7 @@ const App = (() => {
     const toggle = byId('themeToggle');
     if (toggle) {
       toggle.textContent = theme === 'dark' ? '☀' : '☾';
-      toggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+      toggle.setAttribute('aria-label', theme === 'dark' ? t('switchToLight') : t('switchToDark'));
     }
   }
 
@@ -547,7 +593,7 @@ const App = (() => {
         </a>
       `).join('');
       homeCategories.querySelectorAll('[data-category-chip]').forEach((chip) => {
-        chip.addEventListener('click', () => localStorage.setItem('svuPreferredCategory', chip.dataset.categoryChip));
+        chip.addEventListener('click', () => storageSet('svuPreferredCategory', chip.dataset.categoryChip));
       });
     }
 
@@ -571,9 +617,10 @@ const App = (() => {
     if (!categoryFilter || !locationFilter) return;
 
     const urlCategory = new URLSearchParams(window.location.search).get('category');
-    const preferred = localStorage.getItem('svuPreferredCategory');
-    const selectedCategory = urlCategory || preferred || 'all';
-    const locations = [...new Set(events.map((event) => event.location[getLang()]))];
+    const preferred = storageGet('svuPreferredCategory', '');
+    const selectedCategory = urlCategory || categoryFilter.value || preferred || 'all';
+    const selectedLocation = locationFilter.value || 'all';
+    const locations = [...new Map(events.map((event) => [event.location.en, event.location[getLang()]])).entries()];
 
     categoryFilter.innerHTML = `<option value="all">${t('allCategories')}</option>` + Object.entries(categories)
       .map(([key, label]) => `<option value="${key}">${escapeHtml(label[getLang()])}</option>`)
@@ -581,8 +628,9 @@ const App = (() => {
     categoryFilter.value = categories[selectedCategory] ? selectedCategory : 'all';
 
     locationFilter.innerHTML = `<option value="all">${t('allLocations')}</option>` + locations
-      .map((location) => `<option value="${escapeHtml(location)}">${escapeHtml(location)}</option>`)
+      .map(([value, label]) => `<option value="${escapeHtml(value)}">${escapeHtml(label)}</option>`)
       .join('');
+    locationFilter.value = [...locations.map(([value]) => value), 'all'].includes(selectedLocation) ? selectedLocation : 'all';
   }
 
   function isThisMonth(dateString) {
@@ -610,7 +658,7 @@ const App = (() => {
         || (dateFilter === 'upcoming' && eventDate >= today)
         || (dateFilter === 'this-month' && isThisMonth(event.date));
       const matchesCategory = categoryFilter === 'all' || event.categoryKey === categoryFilter;
-      const matchesLocation = locationFilter === 'all' || event.location[getLang()] === locationFilter;
+      const matchesLocation = locationFilter === 'all' || event.location.en === locationFilter;
       return matchesSearch && matchesDate && matchesCategory && matchesLocation;
     });
 
@@ -634,7 +682,7 @@ const App = (() => {
       byId('dateFilter').value = 'all';
       byId('categoryFilter').value = 'all';
       byId('locationFilter').value = 'all';
-      localStorage.removeItem('svuPreferredCategory');
+      storageRemove('svuPreferredCategory');
       renderEventsPage();
     });
     renderEventsPage();
@@ -697,51 +745,77 @@ const App = (() => {
     wrapper.innerHTML = `<div class="alert alert-${type} alert-dismissible fade show" role="alert">${escapeHtml(message)}<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>`;
   }
 
-  function setupEventActions(event) {
-    byId('addCalendarBtn')?.addEventListener('click', () => {
-      const cleanTitle = event.title.en.replace(/[^a-z0-9]+/gi, '-').toLowerCase();
-      const date = event.date.replaceAll('-', '');
-      const ics = [
-        'BEGIN:VCALENDAR',
-        'VERSION:2.0',
-        'BEGIN:VEVENT',
-        `SUMMARY:${event.title.en}`,
-        `DTSTART:${date}T${event.time.replace(':', '')}00`,
-        `LOCATION:${event.location.en}`,
-        `DESCRIPTION:${event.shortDescription.en}`,
-        'END:VEVENT',
-        'END:VCALENDAR'
-      ].join('\n');
-      const blob = new Blob([ics], { type: 'text/calendar' });
-      const link = document.createElement('a');
-      link.href = URL.createObjectURL(blob);
-      link.download = `${cleanTitle}.ics`;
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      URL.revokeObjectURL(link.href);
-      showDetailAlert(t('calendarReady'));
-    }, { once: true });
+  function escapeIcs(value) {
+    return String(value)
+      .replaceAll('\\', '\\\\')
+      .replaceAll(';', '\\;')
+      .replaceAll(',', '\\,')
+      .replaceAll('\n', '\\n');
+  }
 
-    byId('shareBtn')?.addEventListener('click', async () => {
-      const shareData = {
-        title: event.title[getLang()],
-        text: event.shortDescription[getLang()],
-        url: window.location.href
+  function formatIcsDateTime(dateString, timeString, hoursToAdd = 0) {
+    const [year, month, day] = dateString.split('-').map(Number);
+    const [hour, minute] = timeString.split(':').map(Number);
+    const date = new Date(year, month - 1, day, hour + hoursToAdd, minute, 0);
+    const pad = (value) => String(value).padStart(2, '0');
+    return `${date.getFullYear()}${pad(date.getMonth() + 1)}${pad(date.getDate())}T${pad(date.getHours())}${pad(date.getMinutes())}00`;
+  }
+
+  function setupEventActions(event) {
+    const calendarBtn = byId('addCalendarBtn');
+    if (calendarBtn) {
+      calendarBtn.onclick = () => {
+        const cleanTitle = event.title.en.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').toLowerCase() || 'university-event';
+        const icsContent = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//SVU Events Guide//Static Website//EN',
+          'BEGIN:VEVENT',
+          `UID:${event.id}@svu-events-guide`,
+          `DTSTAMP:${formatIcsDateTime(event.date, event.time)}`,
+          `DTSTART:${formatIcsDateTime(event.date, event.time)}`,
+          `DTEND:${formatIcsDateTime(event.date, event.time, 1)}`,
+          `SUMMARY:${escapeIcs(event.title.en)}`,
+          `LOCATION:${escapeIcs(event.location.en)}`,
+          `DESCRIPTION:${escapeIcs(event.shortDescription.en)}`,
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ].join('\r\n');
+        const objectUrl = URL.createObjectURL(new Blob([icsContent], { type: 'text/calendar;charset=utf-8' }));
+        const link = document.createElement('a');
+        link.href = objectUrl;
+        link.download = `${cleanTitle}.ics`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(objectUrl);
+        showDetailAlert(t('calendarReady'));
       };
-      try {
-        if (navigator.share) {
-          await navigator.share(shareData);
-        } else if (navigator.clipboard) {
-          await navigator.clipboard.writeText(window.location.href);
-          showDetailAlert(t('shareCopied'));
-        } else {
+    }
+
+    const shareBtn = byId('shareBtn');
+    if (shareBtn) {
+      shareBtn.onclick = async () => {
+        const shareData = {
+          title: event.title[getLang()],
+          text: event.shortDescription[getLang()],
+          url: window.location.href
+        };
+        try {
+          if (navigator.share) {
+            await navigator.share(shareData);
+            showDetailAlert(t('shareCopied'));
+          } else if (navigator.clipboard) {
+            await navigator.clipboard.writeText(window.location.href);
+            showDetailAlert(t('shareCopied'));
+          } else {
+            showDetailAlert(t('shareUnavailable'), 'warning');
+          }
+        } catch (error) {
           showDetailAlert(t('shareUnavailable'), 'warning');
         }
-      } catch (error) {
-        showDetailAlert(t('shareUnavailable'), 'warning');
-      }
-    }, { once: true });
+      };
+    }
   }
 
   function setupContactForm() {
@@ -749,6 +823,10 @@ const App = (() => {
     if (!form) return;
     const alertBox = byId('formAlert');
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    form.querySelectorAll('input, textarea').forEach((field) => {
+      field.addEventListener('input', () => field.classList.remove('is-invalid'));
+    });
 
     form.addEventListener('submit', (event) => {
       event.preventDefault();
@@ -778,6 +856,8 @@ const App = (() => {
 
       if (valid) {
         form.reset();
+      } else {
+        form.querySelector('.is-invalid')?.focus();
       }
     });
   }

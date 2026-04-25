@@ -16,6 +16,7 @@
     <meta property="og:type" content="website">
 </head>
 <body class="event-page">
+    <a class="skip-link" href="#mainContent" data-i18n="skipToMain">تخطي إلى المحتوى الرئيسي</a>
     <header class="site-header sticky-top">
         <nav class="navbar navbar-expand-lg navbar-dark">
             <div class="container">
@@ -23,7 +24,7 @@
                     <img src="assets/img/logo.svg" alt="" width="42" height="42">
                     <span data-i18n="brandName">دليل فعاليات الجامعة الافتراضية</span>
                 </a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation" data-i18n-aria-label="toggleNavigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="collapse navbar-collapse" id="mainNav">
@@ -42,7 +43,7 @@
             </div>
         </nav>
     </header>
-    <main>
+    <main id="mainContent">
         <section class="page-hero detail-hero" id="detailHero">
             <div class="container py-5">
                 <div id="eventDetailHero"></div>
@@ -104,7 +105,7 @@
                     </div>
                     <p class="footer-copy" data-i18n="footerCopy">منصة جامعية ثابتة لعرض الفعاليات بطريقة واضحة، تفاعلية، ومتجاوبة.</p>
                 </div>
-                <div class="col-6 col-lg-3">
+                <div class="col-12 col-sm-6 col-lg-3">
                     <h3 class="footer-title" data-i18n="footerLinks">روابط سريعة</h3>
                     <ul class="footer-links list-unstyled">
                         <li><a href="index.html" data-i18n="navHome">الرئيسية</a></li>
@@ -113,13 +114,13 @@
                         <li><a href="contact.html" data-i18n="navContact">اتصل بنا</a></li>
                     </ul>
                 </div>
-                <div class="col-6 col-lg-4">
+                <div class="col-12 col-sm-6 col-lg-4">
                     <h3 class="footer-title" data-i18n="footerContact">تواصل</h3>
                     <ul class="footer-links list-unstyled">
                         <li><a href="mailto:events@svu.example">events@svu.example</a></li>
-                        <li><a href="#" aria-label="Instagram">Instagram</a></li>
-                        <li><a href="#" aria-label="X">X / Twitter</a></li>
-                        <li><a href="#" aria-label="LinkedIn">LinkedIn</a></li>
+                        <li><a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">Instagram</a></li>
+                        <li><a href="https://x.com/" target="_blank" rel="noopener" aria-label="X">X / Twitter</a></li>
+                        <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn">LinkedIn</a></li>
                     </ul>
                 </div>
             </div>
@@ -129,7 +130,7 @@
             </div>
         </div>
     </footer>
-    <button class="scroll-top" id="scrollTop" type="button" aria-label="Back to top">↑</button>
+    <button class="scroll-top" id="scrollTop" type="button" aria-label="Back to top" data-i18n-aria-label="backToTop">↑</button>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="assets/js/main.js"></script>
 </body>
