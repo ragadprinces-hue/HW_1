@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0B5ED7">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link id="bootstrapStylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <title>الفعاليات | دليل فعاليات الجامعة الافتراضية</title>
+    <meta name="description" content="تصفح كل فعاليات الجامعة مع البحث والفلترة.">
+    <meta property="og:title" content="الفعاليات | Virtual University Events Guide">
+    <meta property="og:description" content="تصفح كل فعاليات الجامعة مع البحث والفلترة.">
+    <meta property="og:type" content="website">
+</head>
+<body class="events-page">
+    <header class="site-header sticky-top">
+        <nav class="navbar navbar-expand-lg navbar-dark">
+            <div class="container">
+                <a class="navbar-brand brand-mark" href="index.html" aria-label="Virtual University Events Guide">
+                    <img src="assets/img/logo.svg" alt="" width="42" height="42">
+                    <span data-i18n="brandName">دليل فعاليات الجامعة الافتراضية</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav mx-lg-auto mb-2 mb-lg-0 align-items-lg-center">
+                        <li class="nav-item"><a class="nav-link" data-page="index" href="index.html" data-i18n="navHome">الرئيسية</a></li>
+                        <li class="nav-item"><a class="nav-link" data-page="events" href="events.html" data-i18n="navEvents">الفعاليات</a></li>
+                        <li class="nav-item"><a class="nav-link" data-page="event" href="event.html" data-i18n="navDetails">تفاصيل فعالية</a></li>
+                        <li class="nav-item"><a class="nav-link" data-page="about" href="about.html" data-i18n="navAbout">عن الدليل</a></li>
+                        <li class="nav-item"><a class="nav-link" data-page="contact" href="contact.html" data-i18n="navContact">اتصل بنا</a></li>
+                    </ul>
+                    <div class="nav-actions d-flex align-items-center gap-2">
+                        <button class="btn btn-sm btn-light lang-toggle" type="button" id="languageToggle" aria-label="Switch language">English</button>
+                        <button class="btn btn-sm btn-outline-light theme-toggle" type="button" id="themeToggle" aria-label="Toggle dark mode">☾</button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <main>
+        <section class="page-hero compact-hero">
+            <div class="container py-5">
+                <div class="row align-items-end g-4">
+                    <div class="col-lg-8">
+                        <span class="section-kicker" data-i18n="eventsKicker">استكشاف منظم</span>
+                        <h1 class="fw-bold" data-i18n="eventsTitle">كل الفعاليات</h1>
+                        <p class="lead mb-0" data-i18n="eventsIntro">استخدم البحث والفلاتر للوصول إلى الفعالية المناسبة حسب التاريخ أو التصنيف أو المكان.</p>
+                    </div>
+                    <div class="col-lg-4 text-lg-end">
+                        <a class="btn btn-light" href="event.html" data-i18n="featuredDetails">تفاصيل فعالية مميزة</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-pad" aria-labelledby="filterTitle">
+            <div class="container">
+                <div class="filter-panel card-elevated mb-4">
+                    <div class="d-flex flex-column flex-lg-row justify-content-between gap-3 align-items-lg-center mb-3">
+                        <div>
+                            <span class="section-kicker" data-i18n="filterKicker">أدوات البحث</span>
+                            <h2 class="h4 mb-0" id="filterTitle" data-i18n="filterTitle">فلترة الفعاليات</h2>
+                        </div>
+                        <button class="btn btn-outline-primary" id="resetFilters" type="button" data-i18n="resetFilters">إعادة ضبط</button>
+                    </div>
+                    <form class="row g-3" id="eventFilters" aria-label="Event filters">
+                        <div class="col-lg-3 col-md-6">
+                            <label class="form-label" for="searchInput" data-i18n="searchLabel">بحث</label>
+                            <input class="form-control" id="searchInput" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="ابحث عن عنوان أو وصف">
+                        </div>
+                        <div class="col-lg-3 col-md-6">
+                            <label class="form-label" for="dateFilter" data-i18n="dateLabel">التاريخ</label>
+                            <select class="form-select" id="dateFilter">
+                                <option value="all" data-i18n="dateAll">كل التواريخ</option>
+                                <option value="upcoming" data-i18n="dateUpcoming">القادمة</option>
+                                <option value="this-month" data-i18n="dateMonth">هذا الشهر</option>
+                            </select>
+                        </div>
+                        <div class="col-lg-3 col-md-6">
+                            <label class="form-label" for="categoryFilter" data-i18n="categoryLabel">التصنيف</label>
+                            <select class="form-select" id="categoryFilter"></select>
+                        </div>
+                        <div class="col-lg-3 col-md-6">
+                            <label class="form-label" for="locationFilter" data-i18n="locationLabel">المكان</label>
+                            <select class="form-select" id="locationFilter"></select>
+                        </div>
+                    </form>
+                </div>
+                <div class="d-flex flex-column flex-sm-row justify-content-between gap-2 align-items-sm-center mb-3">
+                    <p class="results-count mb-0" id="resultsCount"></p>
+                    <p class="small text-muted mb-0" data-i18n="filterHint">يمكن حفظ التصنيف المفضل من الصفحة الرئيسية تلقائياً.</p>
+                </div>
+                <div class="row g-4" id="eventsGrid"></div>
+                <div class="empty-state card-elevated text-center d-none" id="emptyState">
+                    <div class="empty-icon">⌕</div>
+                    <h3 data-i18n="emptyTitle">لا توجد نتائج مطابقة</h3>
+                    <p data-i18n="emptyText">جرّب تعديل الفلاتر أو إعادة ضبط البحث.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    <footer class="site-footer mt-5">
+        <div class="container py-5">
+            <div class="row g-4 align-items-start">
+                <div class="col-lg-5">
+                    <div class="footer-brand d-flex align-items-center gap-3 mb-3">
+                        <img src="assets/img/logo.svg" alt="" width="44" height="44">
+                        <div>
+                            <h2 class="h5 mb-1" data-i18n="brandName">دليل فعاليات الجامعة الافتراضية</h2>
+                            <p class="mb-0 text-white-50" data-i18n="footerTagline">بوابتك السريعة لاكتشاف فعاليات الجامعة.</p>
+                        </div>
+                    </div>
+                    <p class="footer-copy" data-i18n="footerCopy">منصة جامعية ثابتة لعرض الفعاليات بطريقة واضحة، تفاعلية، ومتجاوبة.</p>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <h3 class="footer-title" data-i18n="footerLinks">روابط سريعة</h3>
+                    <ul class="footer-links list-unstyled">
+                        <li><a href="index.html" data-i18n="navHome">الرئيسية</a></li>
+                        <li><a href="events.html" data-i18n="navEvents">الفعاليات</a></li>
+                        <li><a href="about.html" data-i18n="navAbout">عن الدليل</a></li>
+                        <li><a href="contact.html" data-i18n="navContact">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-4">
+                    <h3 class="footer-title" data-i18n="footerContact">تواصل</h3>
+                    <ul class="footer-links list-unstyled">
+                        <li><a href="mailto:events@svu.example">events@svu.example</a></li>
+                        <li><a href="#" aria-label="Instagram">Instagram</a></li>
+                        <li><a href="#" aria-label="X">X / Twitter</a></li>
+                        <li><a href="#" aria-label="LinkedIn">LinkedIn</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom d-flex flex-column flex-md-row gap-2 justify-content-between align-items-md-center pt-4 mt-4">
+                <small data-i18n="footerRights">© 2026 دليل فعاليات الجامعة الافتراضية. جميع الحقوق محفوظة.</small>
+                <small data-i18n="footerBuilt">مبني باستخدام HTML وCSS وJavaScript وBootstrap.</small>
+            </div>
+        </div>
+    </footer>
+    <button class="scroll-top" id="scrollTop" type="button" aria-label="Back to top">↑</button>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

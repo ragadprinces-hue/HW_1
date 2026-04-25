@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="420" viewBox="0 0 760 420" role="img" aria-label="Sports event">
+  <defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#084298"/><stop offset=".55" stop-color="#0B5ED7"/><stop offset="1" stop-color="#22C55E"/></linearGradient></defs>
+  <rect width="760" height="420" rx="38" fill="url(#g)"/>
+  <circle cx="380" cy="210" r="135" fill="#fff" opacity=".18"/><circle cx="380" cy="210" r="95" fill="none" stroke="#fff" stroke-width="14" opacity=".58"/><path d="M250 210h260M380 75c-48 65-48 205 0 270M380 75c48 65 48 205 0 270" stroke="#fff" stroke-width="10" opacity=".58" fill="none" stroke-linecap="round"/>
+  <rect x="44" y="44" width="180" height="48" rx="24" fill="#fff" opacity=".18"/>
+  <text x="64" y="76" font-size="21" fill="#fff" font-family="Arial, sans-serif" font-weight="700">SVU Events</text>
+  <text x="56" y="365" font-size="42" fill="#fff" font-family="Arial, sans-serif" font-weight="800">Sports</text>
+</svg>

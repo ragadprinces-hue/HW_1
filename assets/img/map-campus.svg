@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="520" viewBox="0 0 760 520" role="img" aria-label="Static campus map">
+  <rect width="760" height="520" rx="34" fill="#EEF5FF"/>
+  <path d="M80 415 C180 265 285 290 360 170 C442 40 568 108 690 60" fill="none" stroke="#4D9BFF" stroke-width="26" stroke-linecap="round" opacity=".45"/>
+  <path d="M92 104h206v112H92zM430 124h212v126H430zM164 308h178v104H164zM458 330h162v94H458z" fill="#fff" stroke="#0B5ED7" stroke-width="4" opacity=".92"/>
+  <circle cx="528" cy="188" r="32" fill="#DC3545"/>
+  <path d="M528 151c-38 0-69 31-69 69 0 52 69 126 69 126s69-74 69-126c0-38-31-69-69-69Zm0 96a27 27 0 1 1 0-54 27 27 0 0 1 0 54Z" fill="#0B5ED7" opacity=".9"/>
+  <text x="80" y="470" font-family="Arial, sans-serif" font-size="30" font-weight="800" fill="#084298">Virtual Campus Map</text>
+</svg>
